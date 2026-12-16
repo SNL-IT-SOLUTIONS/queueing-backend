@@ -80,6 +80,7 @@ class ServiceCounterController extends Controller
             'counter_name' => $request->counter_name,
             'prefix'       => $request->prefix,
             'status'       => $request->status ?? 'Active',
+            'is_prioritylane' => $request->is_prioritylane ?? false,
         ]);
 
         event(new QueueUpdated($counter));
